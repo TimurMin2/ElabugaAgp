@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АГП Елабуга — Автовышки 10–35 м | 8 917 882-06-50</title>
+<meta name="description" content="Аренда автовышек 10–35 метров в Елабуге. Работаем 24/7. Звоните: 8 917 882-06-50">
+<style>
+  :root{
+    --accent:#ff6b00;
+    --accent2:#ff9a3c;
+    --dark:#11151c;
+    --dark2:#1b212c;
+    --dark3:#232b38;
+    --text:#e8ecf3;
+    --muted:#9aa5b8;
+    --green:#22c55e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--dark);
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  .bg-glow{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,107,0,.18), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(255,154,60,.12), transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(255,107,0,.10), transparent 55%);
+    animation:glowMove 16s ease-in-out infinite alternate;
+  }
+  @keyframes glowMove{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(-40px,30px) scale(1.08)}
+  }
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 5vw;
+    background:rgba(17,21,28,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .logo{
+    font-weight:900;font-size:1.3rem;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo span{color:var(--accent)}
+  .logo svg{width:32px;height:32px;filter:drop-shadow(0 0 8px rgba(255,107,0,.6))}
+  nav{display:flex;gap:22px}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;position:relative;transition:.25s}
+  nav a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);transition:.3s}
+  nav a:hover{color:#fff}
+  nav a:hover::after{width:100%}
+  .header-phone{
+    display:flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:800;text-decoration:none;
+    padding:9px 18px;border-radius:40px;
+    box-shadow:0 6px 24px rgba(255,107,0,.45);
+    transition:.3s;white-space:nowrap;font-size:.95rem;
+  }
+  .header-phone:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 32px rgba(255,107,0,.7)}
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding:120px 5vw 60px;gap:40px;flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 480px}
+  .badge{
+    display:inline-block;padding:7px 18px;border-radius:40px;
+    background:rgba(255,107,0,.14);border:1px solid rgba(255,107,0,.45);
+    color:var(--accent2);font-size:.85rem;font-weight:700;
+    margin-bottom:20px;animation:pulseBadge 2.4s infinite;
+  }
+  @keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,.35)}50%{box-shadow:0 0 0 12px rgba(255,107,0,0)}}
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;font-weight:900;margin-bottom:18px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.08rem;max-width:540px;margin-bottom:28px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:14px 28px;border-radius:14px;font-weight:800;font-size:.98rem;text-decoration:none;cursor:pointer;border:none;transition:.3s;display:inline-flex;align-items:center;gap:10px}
+  .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 34px rgba(255,107,0,.5);animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .btn-main:hover{transform:scale(1.08);box-shadow:0 14px 44px rgba(255,107,0,.8)}
+  .btn-ghost{background:transparent;color:var(--text);border:1.5px solid rgba(255,255,255,.2)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent2)}
+  .hero-img{flex:1 1 420px;position:relative;display:flex;justify-content:center;align-items:center;min-height:320px}
+  .truck{width:min(100%,500px);filter:drop-shadow(0 24px 44px rgba(0,0,0,.6));animation:truckFloat 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .truck:hover{transform:scale(1.06) rotate(-1.5deg)}
+  @keyframes truckFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .boom-shadow{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:70%;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,107,0,.35),transparent 70%);filter:blur(8px);animation:shadowPulse 5s ease-in-out infinite}
+  @keyframes shadowPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.7}50%{transform:translateX(-50%) scale(.85);opacity:.4}}
+  section{padding:80px 5vw;scroll-margin-top:80px}
+  .sec-title{text-align:center;margin-bottom:50px}
+  .sec-title h2{font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:900;margin-bottom:10px}
+  .sec-title h2 span{color:var(--accent)}
+  .sec-title p{color:var(--muted);max-width:580px;margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1180px;margin:0 auto}
+  .card{background:linear-gradient(160deg,var(--dark2),rgba(27,33,44,.5));border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:30px 26px;transition:.4s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-10px);border-color:rgba(255,107,0,.5);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+  .card .ico{font-size:2.2rem;margin-bottom:14px;display:inline-block;transition:.4s}
+  .card:hover .ico{transform:scale(1.25) rotate(-8deg)}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.92rem}
+  /* АВТОПАРК */
+  .fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1180px;margin:0 auto}
+  .fleet-item{background:linear-gradient(160deg,var(--dark2),rgba(27,33,44,.5));border:1px solid rgba(255,255,255,.07);border-radius:22px;overflow:hidden;transition:.4s}
+  .fleet-item:hover{border-color:rgba(255,107,0,.55);box-shadow:0 22px 54px rgba(0,0,0,.55);transform:translateY(-8px)}
+  .fleet-img{position:relative;height:190px;overflow:hidden;background:var(--dark3)}
+  .fleet-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fleet-item:hover .fleet-img img{transform:scale(1.12)}
+  .fleet-img .height-tag{position:absolute;top:14px;left:14px;background:rgba(255,107,0,.92);color:#fff;padding:5px 14px;border-radius:30px;font-size:.8rem;font-weight:800}
+  .fleet-body{padding:22px}
+  .fleet-body h3{font-size:1.15rem;margin-bottom:8px}
+  .fleet-body p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .fleet-specs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .fleet-specs span{background:rgba(255,255,255,.06);padding:4px 12px;border-radius:20px;font-size:.8rem;color:var(--muted)}
+  .fleet-price{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed rgba(255,255,255,.12)}
+  .fleet-price .cost{font-weight:900;color:var(--accent2)}
+  .fleet-price a{color:var(--accent);text-decoration:none;font-weight:800;font-size:.88rem;transition:.3s}
+  .fleet-price a:hover{color:#fff}
+  /* КАЛЬКУЛЯТОР */
+  .calc{max-width:700px;margin:0 auto;background:linear-gradient(160deg,var(--dark2),rgba(27,33,44,.5));border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px}
+  .calc-row{margin-bottom:20px}
+  .calc-row label{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+  .calc-row select,.calc-row input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:var(--dark);color:var(--text);font-size:1rem;outline:none;transition:.3s}
+  .calc-row select:focus,.calc-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,0,.2)}
+  .calc-result{text-align:center;padding:20px;background:rgba(255,107,0,.1);border-radius:16px;margin-top:20px}
+  .calc-result .sum{font-size:2rem;font-weight:900;color:var(--accent2)}
+  .calc-result .note{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .calc-btn{width:100%;margin-top:12px}
+  /* ОТЗЫВЫ */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;max-width:1180px;margin:0 auto}
+  .review{background:linear-gradient(160deg,var(--dark2),rgba(27,33,44,.45));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;position:relative;transition:.4s;display:flex;flex-direction:column}
+  .review:hover{border-color:rgba(255,107,0,.5);box-shadow:0 18px 46px rgba(0,0,0,.5);transform:translateY(-6px)}
+  .review .quote{position:absolute;top:12px;right:20px;font-size:3rem;color:rgba(255,107,0,.22);font-family:Georgia,serif;line-height:1}
+  .rev-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0}
+  .avatar.green{background:linear-gradient(135deg,#22c55e,#16a34a)}
+  .avatar.blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+  .avatar.purple{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+  .avatar.red{background:linear-gradient(135deg,#ef4444,#dc2626)}
+  .avatar.teal{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+  .rev-name{font-weight:800;font-size:.98rem}
+  .rev-meta{color:var(--muted);font-size:.8rem}
+  .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .stars{color:#ffb400;letter-spacing:2px;font-size:.9rem}
+  .deal-type{color:var(--muted);font-size:.78rem;background:rgba(255,255,255,.05);padding:3px 10px;border-radius:20px}
+  .review p{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+  .rev-reply{margin-top:auto;background:rgba(255,107,0,.08);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
+  .rev-reply .avatar{width:36px;height:36px;font-size:.8rem}
+  .rev-reply-body .rev-name{font-size:.86rem}
+  .rev-reply-body .rev-meta{font-size:.74rem;margin-bottom:3px}
+  .rev-reply-body p{font-size:.86rem;margin:0;color:var(--text)}
+  /* FAQ */
+  .faq{max-width:800px;margin:0 auto}
+  .faq-item{background:linear-gradient(160deg,var(--dark2),rgba(27,33,44,.5));border:1px solid rgba(255,255,255,.07);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:.3s}
+  .faq-item:hover{border-color:rgba(255,107,0,.4)}
+  .faq-q{padding:18px 22px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.98rem}
+  .faq-q .arrow{transition:.3s;color:var(--accent);font-size:1.2rem}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+  .faq-a{padding:0 22px 18px;color:var(--muted);font-size:.92rem;display:none}
+  .faq-item.open .faq-a{display:block}
+  /* CTA / КОНТАКТЫ */
+  .cta{max-width:1000px;margin:0 auto;background:linear-gradient(135deg,rgba(255,107,0,.18),rgba(255,154,60,.07));border:1px solid rgba(255,107,0,.45);border-radius:28px;padding:50px 5vw;text-align:center;position:relative;overflow:hidden}
+  .cta::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(255,107,0,.14),transparent 40%);animation:spin 9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cta > *{position:relative;z-index:2}
+  .cta h2{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:900;margin-bottom:12px}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .cta-phone{display:inline-flex;align-items:center;gap:12px;font-size:clamp(1.4rem,3.8vw,2rem);font-weight:900;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:18px 40px;border-radius:60px;box-shadow:0 16px 50px rgba(255,107,0,.55);transition:.35s;animation:breathe 2.8s ease-in-out infinite}
+  .cta-phone:hover{transform:scale(1.07);box-shadow:0 22px 64px rgba(255,107,0,.85)}
+  .cta-note{margin-top:14px;color:var(--muted);font-size:.88rem}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px;text-align:left}
+  .contact-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+  .contact-card .ico{font-size:1.6rem;margin-bottom:8px}
+  .contact-card h4{font-size:.95rem;margin-bottom:4px;color:var(--accent2)}
+  .contact-card p{color:var(--muted);font-size:.88rem;margin:0}
+  .float-call{position:fixed;bottom:24px;right:24px;z-index:200;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(255,107,0,.6);text-decoration:none;font-size:1.6rem;animation:pulseCall 2s infinite;transition:.3s}
+  @keyframes pulseCall{0%{box-shadow:0 0 0 0 rgba(255,107,0,.6),0 10px 34px rgba(255,107,0,.6)}70%{box-shadow:0 0 0 20px rgba(255,107,0,0),0 10px 34px rgba(255,107,0,.6)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0),0 10px 34px rgba(255,107,0,.6)}}
+  .float-call:hover{transform:scale(1.15) rotate(-8deg)}
+  footer{text-align:center;padding:36px 5vw;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.88rem}
+  footer b{color:var(--accent2)}
+  @media(max-width:860px){
+    nav{display:none}
+    .header-phone span.txt{display:none}
+    .header-phone{padding:11px 13px}
+    header{padding:11px 4vw}
+    .hero{padding-top:100px;text-align:center;justify-content:center}
+    .hero p{margin-left:auto;margin-right:auto}
+    .hero-btns{justify-content:center}
+    .hero-img{min-height:240px}
+  }
+</style>
+<style>.pic{width:100%;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;display:block;background:none}.sc{display:block;width:100%}#s .card{padding:14px}#s .card .btn{margin-top:10px;background:var(--accent);color:#fff;padding:10px 18px}
+dialog{margin:auto;width:min(92vw,700px);border:0;border-radius:18px;padding:16px;background:var(--dark2);color:var(--text)}dialog::backdrop{background:#000b}dialog[open]{animation:pop .35s}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.cloud{animation:fly 22s linear infinite}@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(330px)}}
+.sc{background:linear-gradient(#5aa9e6,#cfeaff)}.arm{transform-origin:220px 148px;animation:arm 5s ease-in-out infinite}@keyframes arm{50%{transform:rotate(3deg)}}
+.fall{animation:fall 3s linear infinite}@keyframes fall{to{transform:translateY(120px);opacity:0}}
+.blink{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}
+.grow{transform-box:fill-box;transform-origin:top;animation:grow 4s ease-in-out infinite}@keyframes grow{0%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
+#s .card{transition:transform .3s,box-shadow .3s}#s .card:hover{transform:translateY(-6px);box-shadow:0 12px 24px #0005}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="2">
+      <path d="M3 17h2l1-4h8l2 4h3v-4l-3-6h-4V5H3v12z"/>
+      <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+      <path d="M15 5V2M18 4l2-1"/>
+    </svg>
+    АГП<span>Елабуга</span>
+  </div>
+  <nav>
+    <a href="#uslugi">Услуги</a>
+    <a href="#fleet">Автопарк</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="header-phone" href="tel:+79178820650">
+    📞 <span class="txt">8 917 882-06-50</span>
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="badge">⚡ Работаем 24/7 · Елабуга и район · Выезд за 1 час</div>
+    <h1>Аренда <span>автовышек</span> в Елабуге</h1>
+    <p>Автогидроподъёмники высотой от 10 до 35 метров. Собственный парк техники, опытные операторы, выезд в течение часа. Работаем с частными и юридическими лицами.</p>
+    <p><b>Минимальный заказ 4 часа. Стоимость от 3 500 ₽ в час.</b></p>
+    <div class="hero-btns">
+      <a class="btn btn-main" href="tel:+79178820650">📞 Записаться по телефону</a>
+      <a class="btn btn-ghost" href="#fleet">Смотреть автопарк</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="boom-shadow"></div>
+    <svg class="truck" viewBox="0 0 520 340" fill="none">
+      <rect x="40" y="230" width="300" height="60" rx="12" fill="#1b212c" stroke="#ff6b00" stroke-width="3"/>
+      <rect x="40" y="230" width="300" height="18" rx="9" fill="#ff6b00" opacity=".85"/>
+      <path d="M340 230 h110 a14 14 0 0 1 14 14 v34 a12 12 0 0 1 -12 12 h-112 z" fill="#232b38" stroke="#ff9a3c" stroke-width="3"/>
+      <rect x="366" y="240" width="58" height="26" rx="6" fill="#9fd8ff" opacity=".85"/>
+      <circle cx="105" cy="295" r="26" fill="#0d1016" stroke="#ff6b00" stroke-width="4"/>
+      <circle cx="105" cy="295" r="10" fill="#ff9a3c"/>
+      <circle cx="285" cy="295" r="26" fill="#0d1016" stroke="#ff6b00" stroke-width="4"/>
+      <circle cx="285" cy="295" r="10" fill="#ff9a3c"/>
+      <circle cx="410" cy="295" r="26" fill="#0d1016" stroke="#ff6b00" stroke-width="4"/>
+      <circle cx="410" cy="295" r="10" fill="#ff9a3c"/>
+      <g style="transform-origin:150px 235px; animation:boom 5s ease-in-out infinite;">
+        <rect x="150" y="215" width="12" height="150" rx="6" fill="#ff9a3c" transform="rotate(38 156 222)"/>
+        <rect x="260" y="150" width="10" height="120" rx="5" fill="#ff6b00" transform="rotate(-58 265 156)"/>
+      </g>
+      <g style="animation:basket 5s ease-in-out infinite;">
+        <rect x="330" y="60" width="70" height="26" rx="8" fill="#232b38" stroke="#ff9a3c" stroke-width="3"/>
+        <rect x="336" y="46" width="58" height="16" rx="6" fill="none" stroke="#ff6b00" stroke-width="3"/>
+        <path d="M340 86 v20 M390 86 v20" stroke="#ff9a3c" stroke-width="3"/>
+      </g>
+      <circle cx="330" cy="48" r="3" fill="#ffb400" style="animation:spark 1.5s infinite"/>
+      <circle cx="400" cy="40" r="2.5" fill="#ff6b00" style="animation:spark 1.5s .5s infinite"/>
+      <circle cx="365" cy="34" r="2" fill="#ff9a3c" style="animation:spark 1.5s .9s infinite"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  @keyframes boom{0%,100%{transform:rotate(0deg)}50%{transform:rotate(10deg)}}
+  @keyframes basket{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-20px)}}
+  @keyframes spark{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.5)}}
+</style>
+
+<section>
+  <div class="sec-title">
+    <h2>Почему выбирают <span>нас</span></h2>
+    <p>Собственный автопарк, честные цены и оперативная подача техники</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ico">🚡</div><h3>Высота до 35 метров</h3><p>В парке автовышки 10, 18, 28 и 35 метров — подберём технику под задачу.</p></div>
+    <div class="card"><div class="ico">⏱️</div><h3>Подача за 1 час</h3><p>Диспетчер на связи 24/7. Оперативный выезд по Елабуге и району.</p></div>
+    <div class="card"><div class="ico">👷</div><h3>Опытные операторы</h3><p>Все машинисты с допусками и стажем от 5 лет. Работаем безопасно.</p></div>
+    <div class="card"><div class="ico">💰</div><h3>Доступные цены</h3><p>Почасовая и сменная оплата. Скидки для постоянных клиентов.</p></div>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="sec-title">
+    <h2>Наш <span>автопарк</span> — от 10 до 35 метров</h2>
+    <p>Современные автовышки для любых высотных работ</p>
+  </div>
+  <div class="fleet">
+<div class="fleet-item"><div class="fleet-img"><span class="height-tag">10 метров</span><img src="vyshka10.jpg" alt="Автовышка 10 метров" data-h="10"></div>
+<div class="fleet-body"><p>Для вывесок, освещения и небольших работ во дворе.</p><div class="fleet-price"><span class="cost">от 3 500 ₽/час</span><a href="tel:+79178820650">Заказать →</a></div></div></div>
+<div class="fleet-item"><div class="fleet-img"><span class="height-tag">18 метров</span><img src="vyshka18.jpg" alt="Автовышка 18 метров" data-h="18"></div>
+<div class="fleet-body"><p>Для деревьев, фасадов и кровли невысоких домов.</p><div class="fleet-price"><span class="cost">от 3 500 ₽/час</span><a href="tel:+79178820650">Заказать →</a></div></div></div>
+<div class="fleet-item"><div class="fleet-img"><span class="height-tag">28 метров</span><img src="vyshka28.jpg" alt="Автовышка 28 метров" data-h="28"></div>
+<div class="fleet-body"><p>Для работ на многоэтажных домах.</p><div class="fleet-price"><span class="cost">от 3 500 ₽/час</span><a href="tel:+79178820650">Заказать →</a></div></div></div>
+<div class="fleet-item"><div class="fleet-img"><span class="height-tag">35 метров</span><img src="vyshka35.jpg" alt="Автовышка 35 метров" data-h="35"></div>
+<div class="fleet-body"><p>Для высоких зданий, крыш и крупной рекламы.</p><div class="fleet-price"><span class="cost">от 3 500 ₽/час</span><a href="tel:+79178820650">Заказать →</a></div></div></div>
+</div></section>
+
+<section id="uslugi"><div class="sec-title"><h2>Наши <span>услуги</span></h2><p>Нажмите на картинку, чтобы увеличить</p></div><div class="cards" id="s"></div></section>
+
+<section id="calc"><div class="sec-title"><h2>Калькулятор <span>стоимости</span></h2></div><div class="calc">
+<div class="calc-row"><label for="ch">Высота</label><select id="ch"><option>10 м</option><option>18 м</option><option>28 м</option><option>35 м</option></select></div>
+<div class="calc-row"><label for="hr">Часов работы (минимум 4)</label><input id="hr" type="number" min="4" step="1" value="4"></div>
+<div class="calc-result"><div class="sum" id="sum"></div><div class="note">Минимальный заказ 4 часа, от 3 500 ₽ за час. Расчёт предварительный. Точную цену назовём по телефону.</div></div></div></section>
+
+<section id="reviews"><div class="sec-title"><h2>Отзывы <span>клиентов</span></h2><p>Работали с нами? Поделитесь впечатлением, и мы опубликуем ваш отзыв.</p></div>
+<div class="calc"><div class="calc-row"><input id="rn" placeholder="Ваше имя"></div><div class="calc-row"><input id="rt" placeholder="Ваш отзыв"></div><button class="btn btn-main calc-btn" id="rb">Отправить отзыв по СМС</button></div></section>
+
+<section id="faq"><div class="sec-title"><h2>Частые <span>вопросы</span></h2></div><div class="faq">
+<div class="faq-item"><div class="faq-q" tabindex="0">Как заказать автовышку?<span class="arrow">▾</span></div><div class="faq-a">Позвоните 8 917 882-06-50 или отправьте заявку ниже.</div></div>
+<div class="faq-item"><div class="faq-q" tabindex="0">Что подготовить на объекте?<span class="arrow">▾</span></div><div class="faq-a">Подъезд и ровную площадку без припаркованных машин. Сообщите, если рядом есть провода.</div></div>
+<div class="faq-item"><div class="faq-q" tabindex="0">Какую высоту выбрать?<span class="arrow">▾</span></div><div class="faq-a">Назовите этажность или высоту объекта, и мы подберём технику.</div></div></div></section>
+
+<section id="contact"><div id="zayavka" class="cta"><h2>Закажите вышку сегодня</h2><p>Звоните или оставьте заявку</p><a class="cta-phone" href="tel:+79178820650">📞 8 917 882-06-50</a>
+<div class="calc" style="margin-top:28px;text-align:left"><div class="calc-row"><input id="t" type="tel" placeholder="Ваш телефон"></div><div class="calc-row"><input id="m" placeholder="Адрес и что нужно сделать"></div><button class="btn btn-main calc-btn" id="zb">Отправить заявку по СМС</button><p id="out"></p></div></div></section>
+<footer><b>АГП Елабуга</b> · аренда автовышек · 8 917 882-06-50</footer>
+<a class="float-call" href="tel:+79178820650" aria-label="Позвонить">📞</a>
+<dialog id="dl"><div id="big"></div><h3 id="bt"></h3><form method="dialog"><button class="btn btn-main">Закрыть</button></form></dialog>
+<script>
+const $=i=>document.getElementById(i);
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+function house(top,wall){let s=R(10,top,100,180-top,wall)+R(6,top-7,108,8,'#5b4a42');for(let y=top+12;y<160;y+=28)for(let x=20;x<100;x+=30)s+=R(x,y,18,18,'#2f5d80','stroke="#fff" stroke-width="2"')+`<path d="M${x+3} ${y+14}l11-11" stroke="#bfe3ff" stroke-width="2"/>`;return s}
+function truck(x,y){return R(0,180,300,20,'#56636d')+`<path d="M10 190h280" stroke="#fff" stroke-dasharray="18 14"/><path d="M170 162l-12 18M262 162l14 18" stroke="#333" stroke-width="5"/>`+R(150,155,100,14,'#263746')+`<path d="M246 169v-38h25l19 22v16z" fill="#f4f6f8" stroke="#263746"/><path d="M252 136h17l13 16h-30z" fill="#4d86ad"/>`+[175,207,271].map(w=>C(w,172,11,'#171717')+C(w,172,5,'#aab4bc')).join('')+R(207,142,28,14,'#e09b00')+`<g class="arm"><path d="M220 148L${(220+x)/2} ${(148+y)/2}" stroke="#f2a900" stroke-width="11"/><path d="M220 148L${x} ${y}" stroke="#ffd04a" stroke-width="6"/><path d="M222 158L${(220+x)/2} ${(148+y)/2}" stroke="#aab4bc" stroke-width="4"/>`+C(x,y-24,5,'#e8b48c')+`<path d="M${x-6} ${y-26}a6 6 0 0 1 12 0z" fill="#fff"/>`+R(x-6,y-20,12,18,'#ff6a1f')+R(x-13,y-9,26,17,'none','stroke="#263746" stroke-width="3"')+`</g>`}
+const flakes=[20,45,70,95,120,150,185,230,265].map((x,i)=>C(x,20+i%3*18,2.5,'#fff',`class="fall" style="animation-delay:-${i*.4}s"`)).join('');
+const S=[
+['Монтаж рекламы','Вывески, баннеры и световые короба.',()=>house(50,'#c9775a')+R(16,88,88,26,'#10283f','rx="4"')+`<text class="blink" x="60" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffd04a">КАФЕ</text>`+truck(128,103)],
+['Спил деревьев','Аварийные ветки и деревья по частям.',()=>R(52,85,16,95,'#6b4a2f')+`<path d="M60 120L104 82" stroke="#6b4a2f" stroke-width="8"/>`+C(60,70,38,'#2f7d4a')+C(35,92,25,'#3c945a')+C(84,62,27,'#4aa566')+`<g class="fall">`+C(112,80,11,'#3c945a')+`</g>`+truck(132,92)],
+['Фасадные работы','Покраска, утепление, ремонт швов.',()=>house(40,'#d9cdbd')+R(98,47,12,133,'#e8743b','class="grow"')+truck(127,85)],
+['Кровля и снег','Ремонт крыш, уборка снега и сосулек.',()=>house(75,'#9d6b5b')+`<path d="M4 68L60 40l56 28z" fill="#7b3f35"/><path d="M26 57L60 40l34 17q-17 7-34 0t-34 0" fill="#fff"/><path d="M82 75l3 12 3-12 7 0 3 16 3-16" fill="#e4f6ff"/>`+flakes+truck(125,65)],
+['Электромонтаж','Фонари, прожекторы, камеры.',()=>R(78,45,8,135,'#596773')+`<path d="M82 48q0-14 28-10" fill="none" stroke="#596773" stroke-width="6"/>`+C(110,45,18,'#ffe680','class="blink" opacity=".7"')+R(100,36,20,8,'#263746','rx="3"')+`<path d="M0 70q40 20 82 0" fill="none" stroke="#222"/>`+truck(133,66)],
+['Мытьё окон','Витрины и остекление на высоте.',()=>R(10,25,100,155,'#2f6f99')+`<path d="M10 56h100M10 87h100M10 118h100M10 149h100M43 25v155M76 25v155" stroke="#d7efff" stroke-width="3"/>`+R(78,58,30,28,'#e8f8ff','class="grow" opacity=".7"')+[[25,40],[60,100],[90,70]].map(([x,y])=>`<path class="blink" d="M${x} ${y-8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>`).join('')+truck(128,82)]];
+S.forEach(([name,text,scene])=>{const svg=`<svg class="sc" viewBox="0 0 300 200" aria-hidden="true">${C(265,35,17,'#ffe27a')}<g class="cloud" fill="#fff" opacity=".85"><ellipse cx="60" cy="28" rx="28" ry="9"/><ellipse cx="72" cy="22" rx="15" ry="10"/></g>${scene()}</svg>`;const c=document.createElement('div');c.className='card';c.innerHTML=`<button class="pic" aria-label="Увеличить: ${name}">${svg}</button><h3>${name}</h3><p>${text}</p><button class="btn">Заказать</button>`;const order=()=>{$('dl').close();$('m').value='Услуга: '+name+'. ';location.hash='zayavka'};const [pic,btn]=c.querySelectorAll('button');btn.onclick=order;pic.onclick=()=>{$('big').innerHTML=`<div class="pic">${svg}</div>`;$('bt').textContent=name;$('dl').showModal()};$('s').append(c)});
+
+document.querySelectorAll('img[data-h]').forEach(i=>{const draw=()=>{const d=document.createElement('div');d.innerHTML=`<svg class="sc" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="height:190px">${house(45,'#8b97a8')}${truck(125,150-i.dataset.h*2.5)}</svg>`;i.replaceWith(d)};i.onerror=draw;if(i.complete&&!i.naturalWidth)draw()});
+function calc(){const h=Math.max(4,Math.floor(+$('hr').value)||4);$('sum').textContent='от '+(3500*h).toLocaleString('ru-RU')+' ₽ за '+h+' ч'}
+$('ch').onchange=$('hr').oninput=calc;$('hr').onchange=()=>{$('hr').value=Math.max(4,Math.floor(+$('hr').value)||4);calc()};calc();
+document.querySelectorAll('.faq-q').forEach(q=>{q.onclick=()=>q.parentNode.classList.toggle('open');q.onkeydown=e=>{if(e.key==='Enter')q.click()}});
+const sms=t=>location.href='sms:+79178820650?body='+encodeURIComponent(t);
+$('rb').onclick=()=>{if($('rt').value.trim())sms(`Отзыв от ${$('rn').value}: ${$('rt').value}`);else $('rt').focus()};
+$('zb').onclick=()=>{if(!$('t').value.trim()){$('out').textContent='Укажите ваш телефон.';return}$('out').textContent='Если СМС не открылось, позвоните 8 917 882-06-50.';sms(`Заявка: ${$('t').value}. ${$('m').value}`)};
+</script>
+</body></html>
